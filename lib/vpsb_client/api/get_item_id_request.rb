@@ -14,8 +14,8 @@ module VpsbClient
       end
 
       def self.item_id(http_response)
-        return nil unless http_response.parsed_response.any?
-        http_response.parsed_response.first['id']
+        response = http_response.parsed_response
+        response.first['id'] if response.any?
       end
     end
   end

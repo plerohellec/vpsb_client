@@ -32,7 +32,7 @@ module VpsbClient
 
     def signed_in?
       return @signed_in if @signed_in
-      id_request = Api::GetItemIdRequest.new(@http_client, 'hosters', 'linode')
+      id_request = Api::GetHoster.new(@http_client, 'linode')
       curl_response = id_request.run
 
       begin
@@ -167,9 +167,9 @@ module VpsbClient
 
     def hoster_id
       return @hoster_id if @hoster_id
-      id_request = Api::GetItemIdRequest.new(@http_client, 'hosters', @config['hoster_name'])
+      id_request = Api::GetHoster.new(@http_client, @config['hoster_name'])
       http_response = Api::Response.new(id_request.run)
-      id = Api::GetItemIdRequest.item_id(http_response)
+      id = Api::GetHoster.hoster_id(http_response)
       raise NameError, "#{@config['hoster_name']} hoster not found" unless id
       @hoster_id = id
     end
