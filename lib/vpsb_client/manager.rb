@@ -185,10 +185,10 @@ module VpsbClient
 
     def plan_id
       return @plan_id if @plan_id
-      id_request = Api::GetPlanIdRequest.new(@http_client, hoster_id, @config['plan_name'])
+      id_request = Api::GetPlan.new(@http_client, hoster_id, @config['plan_permalink'])
       http_response = Api::Response.new(id_request.run)
-      id = Api::GetPlanIdRequest.item_id(http_response)
-      raise NameError, "#{@config['plan_name']} plan not found" unless id
+      id = Api::GetPlan.item_id(http_response)
+      raise NameError, "#{@config['plan_permalink']} plan not found" unless id
       @plan_id = id
     end
 

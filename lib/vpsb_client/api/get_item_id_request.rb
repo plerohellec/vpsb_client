@@ -18,16 +18,5 @@ module VpsbClient
         http_response.parsed_response.first['id']
       end
     end
-
-    class GetPlanIdRequest < GetItemIdRequest
-      def initialize(http_client, hoster_id, plan_name)
-        super(http_client, 'plans', plan_name)
-        @hoster_id = hoster_id
-      end
-
-      def query_params
-        { hoster_id: @hoster_id }
-      end
-    end
   end
 end

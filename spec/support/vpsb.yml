@@ -1,5 +1,5 @@
 application_name: The Application
-plan_name: 2GB $20
+plan_permalink: linode-2gb
 hoster_name: linode
 vpsb_protocol: http
 vpsb_hostname: localhost:3000
