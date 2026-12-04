@@ -1,6 +1,6 @@
 application_name: The Application
 plan_permalink: linode-2gb
-hoster_name: linode
+hoster_permalink: linode
 vpsb_protocol: http
 vpsb_hostname: localhost:3000
 comment: just a test

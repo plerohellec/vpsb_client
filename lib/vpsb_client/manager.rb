@@ -167,10 +167,10 @@ module VpsbClient
 
     def hoster_id
       return @hoster_id if @hoster_id
-      id_request = Api::GetHoster.new(@http_client, @config['hoster_name'])
+      id_request = Api::GetHoster.new(@http_client, @config['hoster_permalink'])
       http_response = Api::Response.new(id_request.run)
       id = Api::GetHoster.hoster_id(http_response)
-      raise NameError, "#{@config['hoster_name']} hoster not found" unless id
+      raise NameError, "#{@config['hoster_permalink']} hoster not found" unless id
       @hoster_id = id
     end
 
